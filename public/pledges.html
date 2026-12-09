@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Pledges — AquaCampus Water Conservation Portal</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-icon" aria-hidden="true">💧</span>
+        <span>
+          AquaCampus
+          <span class="brand-sub">Water Conservation Portal</span>
+        </span>
+      </a>
+
+      <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-panel">
+        ☰ Menu
+      </button>
+
+      <div id="nav-panel" class="nav-panel">
+        <nav aria-label="Primary Navigation">
+          <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="learn.html">Learn</a></li>
+            <li><a href="quiz.html">Quiz</a></li>
+            <li><a href="pledges.html" class="active">My Pledges</a></li>
+            <li><a href="leak.html">Report a Leak</a></li>
+          </ul>
+        </nav>
+        <div class="header-controls">
+          <button id="theme-toggle-btn" type="button" class="header-auth-btn" aria-label="Toggle dark mode">🌙 Dark</button>
+          <div id="header-auth-slot" class="user-pill-wrap"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-wave">
+      <div class="hero-wave-content">
+        <span class="hero-badge">🌱 Personal Habit Tracker</span>
+        <h1>My Water Conservation Pledges</h1>
+        <p id="pledges-user-subtitle">
+          Commit to practical hostel habits, track start dates, and toggle completed milestones.
+        </p>
+        <div class="form-actions" style="margin-top: 1.1rem;">
+          <a href="learn.html" class="btn btn-hero-light">Browse All Tips</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-glass-metric">
+          <span style="font-size: 1.7rem;" aria-hidden="true">💧</span>
+          <div>
+            <strong id="hero-pledge-liters">0 L/day</strong>
+            <span id="hero-pledge-rate">0% Goal Completion</span>
+          </div>
+        </div>
+      </div>
+
+      <svg class="hero-wave-svg" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,40 C260,115 520,5 780,68 C970,112 1100,40 1200,58 L1200,120 L0,120 Z"></path>
+      </svg>
+    </section>
+
+    <section id="pledges-auth-gate" class="auth-gate-card hidden">
+      <div class="empty-state-icon" aria-hidden="true">🔐</div>
+      <h2>Sign In to Track Your Pledges</h2>
+      <p style="color: var(--text-secondary); margin-bottom: 1.2rem;">
+        Please sign in with your student or volunteer profile to manage your pledges and see AI recommendations.
+      </p>
+      <a href="login.html" class="btn btn-primary">Go to Campus Sign In</a>
+    </section>
+
+    <div id="pledges-workspace" class="hidden">
+      <div id="pledges-error-banner" class="alert alert-error hidden" role="alert"></div>
+
+      <section class="stats-row" aria-label="Pledge statistics">
+        <div class="stat-card">
+          <div>
+            <div class="stat-label">Total Pledges</div>
+            <div id="stat-pledges-total" class="stat-value">0</div>
+          </div>
+          <div class="stat-icon" aria-hidden="true">📋</div>
+        </div>
+        <div class="stat-card accent-teal">
+          <div>
+            <div class="stat-label">Completed</div>
+            <div id="stat-pledges-done" class="stat-value teal">0</div>
+          </div>
+          <div class="stat-icon" aria-hidden="true">🏅</div>
+        </div>
+        <div class="stat-card accent-amber">
+          <div>
+            <div class="stat-label">In Progress</div>
+            <div id="stat-pledges-active" class="stat-value">0</div>
+          </div>
+          <div class="stat-icon" aria-hidden="true">⏳</div>
+        </div>
+        <div class="stat-card accent-teal">
+          <div>
+            <div class="stat-label">Completion Rate</div>
+            <div id="stat-pledges-rate" class="stat-value teal">0%</div>
+          </div>
+          <div class="stat-icon" aria-hidden="true">💧</div>
+        </div>
+      </section>
+
+      <section class="panel" aria-label="Pledge completion progress">
+        <div class="card-header">
+          <strong id="pledge-progress-text">0 of 0 pledges completed</strong>
+          <span id="pledge-progress-badge" class="badge badge-teal">0%</span>
+        </div>
+        <div class="quiz-progress-wrap">
+          <div id="pledge-progress-bar" class="quiz-progress-bar"></div>
+        </div>
+      </section>
+
+      <section class="ai-panel" aria-label="AI personalized tip recommendations">
+        <div class="card-header" style="margin-bottom: 0.75rem; flex-wrap: wrap;">
+          <div>
+            <span class="ai-badge" id="ai-rec-label">✨ AI suggestion hai</span>
+            <h2 style="margin: 0.45rem 0 0.15rem; font-size: 1.12rem; color: var(--brand-navy);">
+              3 Personalized Tips Based on Your Quiz
+            </h2>
+            <p id="ai-rec-subtitle" style="margin: 0; font-size: 0.88rem; color: var(--text-secondary);">
+              Analyzing your quiz answers for tailored recommendations...
+            </p>
+          </div>
+          <button id="refresh-ai-recs-btn" type="button" class="btn btn-secondary btn-sm">Refresh AI Picks</button>
+        </div>
+        <div id="ai-recs-loading" class="loading-box" style="padding: 1rem;">
+          <div class="spinner" aria-hidden="true"></div>
+          <span>Generating personalized AI recommendations...</span>
+        </div>
+        <div id="ai-recs-grid" class="card-grid hidden"></div>
+      </section>
+
+      <section class="panel" aria-label="Add a new pledge">
+        <h2>Start a New Pledge</h2>
+        <div id="pledge-form-error" class="alert alert-error hidden" role="alert"></div>
+        <form id="add-pledge-form" novalidate>
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="pledge-tip-select">Choose a Conservation Tip *</label>
+              <select id="pledge-tip-select" class="select" required>
+                <option value="">-- Select a tip --</option>
+              </select>
+              <span id="pledge-tip-error" class="field-error"></span>
+            </div>
+            <div class="form-field">
+              <label for="pledge-start-date">Start Date *</label>
+              <input id="pledge-start-date" class="input" type="date" required />
+              <span id="pledge-date-error" class="field-error"></span>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button id="commit-pledge-btn" type="submit" class="btn btn-primary">Commit to Pledge</button>
+            <button id="reset-pledge-form-btn" type="button" class="btn btn-outline">Reset Form</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="toolbar" aria-label="Filter pledges">
+        <strong>Status Filter:</strong>
+        <div class="filter-tabs" id="pledges-filter-tabs">
+          <button type="button" class="tab-btn active" data-pledge-filter="all">All</button>
+          <button type="button" class="tab-btn" data-pledge-filter="active">Active</button>
+          <button type="button" class="tab-btn" data-pledge-filter="completed">Completed</button>
+        </div>
+      </section>
+
+      <div id="pledges-loading" class="loading-box" aria-live="polite">
+        <div class="spinner" aria-hidden="true"></div>
+        <span>Loading your pledges...</span>
+      </div>
+
+      <section id="pledges-grid" class="card-grid hidden" aria-live="polite"></section>
+
+      <section id="pledges-empty-state" class="empty-state hidden" aria-live="polite">
+        <div class="empty-state-icon" aria-hidden="true">🌱</div>
+        <h3 id="pledges-empty-title">No pledges yet</h3>
+        <p id="pledges-empty-desc">
+          Pick a conservation tip above or explore the Learn page to start your first water-saving pledge.
+        </p>
+        <div class="form-actions" style="justify-content: center;">
+          <button id="pledges-empty-action-btn" type="button" class="btn btn-primary">Show All Pledges</button>
+          <a href="learn.html" class="btn btn-secondary">Explore Tips</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>AquaCampus Water Conservation Awareness Portal · Express Backend Connected</span>
+      <a href="login.html" style="color: #bae6fd; font-weight: 600;">Switch Account →</a>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/pledges.js"></script>
+</body>
+</html>

@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Report a Leak — AquaCampus Water Conservation Portal</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-icon" aria-hidden="true">💧</span>
+        <span>
+          AquaCampus
+          <span class="brand-sub">Water Conservation Portal</span>
+        </span>
+      </a>
+
+      <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-panel">
+        ☰ Menu
+      </button>
+
+      <div id="nav-panel" class="nav-panel">
+        <nav aria-label="Primary Navigation">
+          <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="learn.html">Learn</a></li>
+            <li><a href="quiz.html">Quiz</a></li>
+            <li><a href="pledges.html">My Pledges</a></li>
+            <li><a href="leak.html" class="active">Report a Leak</a></li>
+          </ul>
+        </nav>
+        <div class="header-controls">
+          <button id="theme-toggle-btn" type="button" class="header-auth-btn" aria-label="Toggle dark mode">🌙 Dark</button>
+          <div id="header-auth-slot" class="user-pill-wrap"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="leak-notices-strip" class="notice-strip hidden" aria-label="Campus water notices"></section>
+
+    <section class="hero-wave">
+      <div class="hero-wave-content">
+        <span class="hero-badge">🔧 Campus Maintenance, QR Tagging &amp; AI Triage</span>
+        <h1>Report a Campus Water Leak</h1>
+        <p>
+          Log leaks with AI severity &amp; category triage, confirm active leaks (+1) to escalate urgent spots,
+          or generate printable QR posters for instant 5-second washroom reporting.
+        </p>
+        <div class="form-actions" style="margin-top: 1.1rem;">
+          <button id="toggle-qr-panel-btn" type="button" class="btn btn-hero-light">📱 QR Poster Generator</button>
+          <button id="toggle-notice-panel-btn" type="button" class="btn btn-hero-glass hidden">📢 Broadcast Notice</button>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-glass-metric">
+          <span style="font-size: 1.7rem;" aria-hidden="true">🛠️</span>
+          <div>
+            <strong id="hero-fixed-count">0 Fixed</strong>
+            <span id="hero-urgent-count">0 Urgent Open</span>
+          </div>
+        </div>
+      </div>
+
+      <svg class="hero-wave-svg" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,40 C260,115 520,5 780,68 C970,112 1100,40 1200,58 L1200,120 L0,120 Z"></path>
+      </svg>
+    </section>
+
+    <section id="qr-generator-panel" class="panel hidden" aria-label="Instant QR Location Poster Generator">
+      <div class="card-header" style="margin-bottom: 0.75rem;">
+        <div>
+          <h2 style="margin: 0;">📱 Instant QR Location Tag Generator</h2>
+          <p style="margin: 0.15rem 0 0; font-size: 0.88rem; color: var(--text-muted);">
+            Print and stick this QR in any hostel washroom or water cooler. Scanning opens this page with the exact location pre-filled!
+          </p>
+        </div>
+        <button id="close-qr-panel-btn" type="button" class="btn btn-outline btn-sm">Close</button>
+      </div>
+
+      <div class="form-grid" style="align-items: end;">
+        <div class="form-field" style="margin-bottom: 0;">
+          <label for="qr-location-input">Poster Location Label</label>
+          <input id="qr-location-input" class="input" type="text" value="Hostel B, 2nd floor washroom" />
+        </div>
+        <div class="form-actions">
+          <button id="generate-qr-btn" type="button" class="btn btn-primary">Generate QR</button>
+          <a id="open-qr-link-btn" href="#" target="_blank" rel="noopener" class="btn btn-secondary">Open Link ↗</a>
+          <button id="copy-qr-link-btn" type="button" class="btn btn-outline">Copy Quick Link</button>
+          <button id="print-qr-btn" type="button" class="btn btn-outline">Print Poster</button>
+        </div>
+      </div>
+
+      <div id="qr-lan-hint" class="alert alert-info hidden" style="margin-top: 0.75rem; margin-bottom: 0;"></div>
+
+      <div id="qr-poster-print-area" class="qr-poster-card">
+        <div style="font-size: 0.8rem; font-weight: 800; color: #0284c7; text-transform: uppercase; letter-spacing: 0.05em;">
+          💧 AquaCampus Instant Leak Report
+        </div>
+        <h3 id="qr-poster-title" style="margin: 0.35rem 0 0.75rem; color: #082f49;">Hostel B, 2nd floor washroom</h3>
+        <div id="qr-svg-holder" class="qr-poster-svg"></div>
+        <p style="margin: 0.75rem 0 0.25rem; font-size: 0.85rem; color: #334155;">
+          Spot a dripping tap or leak here? Scan to report in 5 seconds!
+        </p>
+        <a id="qr-url-preview" href="#" target="_blank" rel="noopener" style="font-size: 0.76rem; color: #0284c7; word-break: break-all; text-decoration: underline;"></a>
+      </div>
+    </section>
+
+    <section id="volunteer-notice-panel" class="panel hidden" aria-label="Volunteer campus notice broadcast">
+      <div class="card-header" style="margin-bottom: 0.75rem;">
+        <h2 style="margin: 0;">📢 Broadcast Campus Water Notice (Volunteer Only)</h2>
+        <button id="close-notice-panel-btn" type="button" class="btn btn-outline btn-sm">Close</button>
+      </div>
+      <div id="notice-form-error" class="alert alert-error hidden" role="alert"></div>
+      <form id="notice-broadcast-form" novalidate>
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="notice-title">Notice Title *</label>
+            <input id="notice-title" class="input" type="text" placeholder="e.g., Hostel B Water Shutoff 3–4 PM" required />
+          </div>
+          <div class="form-field">
+            <label for="notice-type">Notice Type</label>
+            <select id="notice-type" class="select">
+              <option value="maintenance">Maintenance / Repair Window</option>
+              <option value="drive">Campus Eco-Drive</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="notice-message">Notice Details *</label>
+          <textarea id="notice-message" class="textarea" placeholder="Share repair timing, affected wing, or volunteer drive details..." required></textarea>
+        </div>
+        <button id="publish-notice-btn" type="submit" class="btn btn-primary">Publish Notice</button>
+      </form>
+    </section>
+
+    <section class="stats-row" aria-label="Leak reporting summary">
+      <div class="stat-card">
+        <div>
+          <div class="stat-label">Total Reports</div>
+          <div id="stat-leaks-total" class="stat-value">0</div>
+        </div>
+        <div class="stat-icon" aria-hidden="true">📌</div>
+      </div>
+      <div class="stat-card accent-coral">
+        <div>
+          <div class="stat-label">Reported</div>
+          <div id="stat-leaks-reported" class="stat-value">0</div>
+        </div>
+        <div class="stat-icon" aria-hidden="true">🚨</div>
+      </div>
+      <div class="stat-card accent-amber">
+        <div>
+          <div class="stat-label">In Progress</div>
+          <div id="stat-leaks-progress" class="stat-value">0</div>
+        </div>
+        <div class="stat-icon" aria-hidden="true">⚙️</div>
+      </div>
+      <div class="stat-card accent-teal">
+        <div>
+          <div class="stat-label">Fixed</div>
+          <div id="stat-leaks-fixed" class="stat-value teal">0</div>
+        </div>
+        <div class="stat-icon" aria-hidden="true">✅</div>
+      </div>
+    </section>
+
+    <div class="split-layout">
+      <section class="panel" aria-label="Submit a new leak report">
+        <div class="card-header" style="margin-bottom: 0.65rem;">
+          <h2 style="margin: 0;">Log a Leak Issue</h2>
+          <span id="qr-prefill-badge" class="badge badge-teal hidden">📍 From QR Tag</span>
+        </div>
+        <div id="leak-form-error" class="alert alert-error hidden" role="alert"></div>
+        <div id="leak-form-success" class="alert alert-success hidden" role="status"></div>
+
+        <form id="report-leak-form" novalidate>
+          <div class="form-field">
+            <label>Reporting As</label>
+            <div id="leak-reporter-card" class="reporter-chip"></div>
+          </div>
+
+          <div class="form-field">
+            <label for="leak-location">Exact Location *</label>
+            <input
+              id="leak-location"
+              class="input"
+              type="text"
+              placeholder="e.g., Hostel B, 2nd floor washroom"
+              required
+            />
+            <span id="leak-location-error" class="field-error"></span>
+          </div>
+
+          <div class="form-field">
+            <span style="font-size: 0.8rem; color: var(--text-muted); font-weight: 600;">Quick Location Presets:</span>
+            <div class="filter-tabs" id="location-presets">
+              <button type="button" class="tab-btn" data-preset="Hostel A, ground floor washroom">Hostel A</button>
+              <button type="button" class="tab-btn" data-preset="Hostel B, 2nd floor washroom">Hostel B</button>
+              <button type="button" class="tab-btn" data-preset="Central Mess handwash area">Central Mess</button>
+              <button type="button" class="tab-btn" data-preset="Academic Block C, water cooler">Academic Block</button>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label>GPS Coordinates (Optional — Helps Plumbers Navigate)</label>
+            <div class="gps-row">
+              <span id="gps-status-text" style="font-size: 0.83rem; color: var(--text-muted);">
+                Not attached (uses location text)
+              </span>
+              <div class="form-actions">
+                <button id="attach-gps-btn" type="button" class="btn btn-secondary btn-sm">📍 Attach My GPS</button>
+                <button id="clear-gps-btn" type="button" class="btn btn-outline btn-sm hidden">Clear</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;">
+              <label for="leak-description">Leak Description *</label>
+              <button id="ai-suggest-leak-btn" type="button" class="btn btn-secondary btn-sm">✨ Suggest (AI)</button>
+            </div>
+            <textarea
+              id="leak-description"
+              class="textarea"
+              placeholder="Describe severity (drip, steady stream, tank overflow) and visible damage..."
+              required
+            ></textarea>
+            <span id="leak-description-error" class="field-error"></span>
+          </div>
+
+          <div id="ai-leak-box" class="ai-panel hidden" aria-live="polite">
+            <div class="card-header" style="margin-bottom: 0.5rem;">
+              <span class="ai-badge" id="ai-leak-badge">✨ AI suggestion hai</span>
+              <span id="ai-leak-severity" class="badge badge-warning"></span>
+            </div>
+            <div style="font-size: 0.86rem; margin-bottom: 0.35rem;">
+              <strong>Category:</strong> <span id="ai-leak-category" style="text-transform: capitalize;"></span>
+            </div>
+            <div style="font-size: 0.88rem; color: var(--text-secondary);">
+              <strong>Suggested Action:</strong> <span id="ai-leak-action"></span>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button id="submit-leak-btn" type="submit" class="btn btn-primary">Submit Leak Report</button>
+            <button id="clear-leak-form-btn" type="button" class="btn btn-outline">Clear Form</button>
+          </div>
+        </form>
+      </section>
+
+      <section aria-label="Reported leaks tracker">
+        <div id="volunteer-note-banner" class="alert alert-info hidden"></div>
+
+        <div class="toolbar">
+          <div class="toolbar-grow">
+            <input
+              id="leaks-search"
+              class="input"
+              type="search"
+              placeholder="Search leaks by location or description..."
+              aria-label="Search leak reports"
+            />
+          </div>
+          <div>
+            <select id="leaks-status-filter" class="select" aria-label="Filter by leak status">
+              <option value="all">All Statuses</option>
+              <option value="Reported">Reported</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Fixed">Fixed</option>
+            </select>
+          </div>
+          <label style="display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.88rem; font-weight: 600; cursor: pointer;">
+            <input id="leaks-mine-only" type="checkbox" />
+            My Reports Only
+          </label>
+          <button id="reset-leaks-filters-btn" class="btn btn-outline btn-sm" type="button">Reset</button>
+        </div>
+
+        <div id="leaks-loading" class="loading-box" aria-live="polite">
+          <div class="spinner" aria-hidden="true"></div>
+          <span>Loading campus leak reports...</span>
+        </div>
+
+        <div id="leaks-error-banner" class="alert alert-error hidden" role="alert"></div>
+
+        <div id="leaks-list" class="card-grid hidden" style="grid-template-columns: 1fr;" aria-live="polite"></div>
+
+        <section id="leaks-empty-state" class="empty-state hidden" aria-live="polite">
+          <div class="empty-state-icon" aria-hidden="true">🔧</div>
+          <h3>No leak reports match your filters</h3>
+          <p>Try clearing the search query, changing the status filter, or unchecking "My Reports Only".</p>
+          <button id="leaks-empty-reset-btn" type="button" class="btn btn-primary">Show All Leaks</button>
+        </section>
+      </section>
+    </div>
+  </main>
+
+  <div id="track-qr-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="track-qr-title">
+    <div class="modal-card">
+      <div class="card-header" style="margin-bottom: 0.5rem;">
+        <span class="badge badge-teal">🗺️ Plumber Navigation QR</span>
+        <button id="close-track-qr-btn" type="button" class="btn btn-outline btn-sm">Close</button>
+      </div>
+      <h3 id="track-qr-title" style="margin: 0.35rem 0 0.25rem; color: var(--brand-navy);">Leak Location</h3>
+      <div id="track-qr-coords" style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.85rem;"></div>
+      <div id="track-qr-svg" class="qr-poster-svg"></div>
+      <p style="font-size: 0.84rem; color: var(--text-secondary); margin: 0.8rem 0;">
+        Scan with any phone camera to open <strong>Google Maps Directions</strong> straight to this leak spot.
+      </p>
+      <div class="form-actions" style="justify-content: center;">
+        <a id="track-qr-maps-link" href="#" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Open in Google Maps ↗</a>
+        <button id="track-qr-copy-btn" type="button" class="btn btn-secondary btn-sm">Copy Map Link</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>AquaCampus Water Conservation Awareness Portal · Express Backend Connected</span>
+      <a href="login.html" style="color: #bae6fd; font-weight: 600;">Switch Account →</a>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/qr.js"></script>
+  <script src="js/leak.js"></script>
+</body>
+</html>

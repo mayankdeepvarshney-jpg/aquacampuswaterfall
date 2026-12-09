@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AquaCampus — Water Conservation Awareness Portal</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-icon" aria-hidden="true">💧</span>
+        <span>
+          AquaCampus
+          <span class="brand-sub">Water Conservation Portal</span>
+        </span>
+      </a>
+
+      <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-panel">
+        ☰ Menu
+      </button>
+
+      <div id="nav-panel" class="nav-panel">
+        <nav aria-label="Primary Navigation">
+          <ul class="nav-links">
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="learn.html">Learn</a></li>
+            <li><a href="quiz.html">Quiz</a></li>
+            <li><a href="pledges.html">My Pledges</a></li>
+            <li><a href="leak.html">Report a Leak</a></li>
+          </ul>
+        </nav>
+        <div class="header-controls">
+          <button id="theme-toggle-btn" type="button" class="header-auth-btn" aria-label="Toggle dark mode">🌙 Dark</button>
+          <div id="header-auth-slot" class="user-pill-wrap"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="campus-notices-strip" class="notice-strip hidden" aria-label="Campus water notices"></section>
+
+    <section class="hero-wave">
+      <div class="hero-wave-content">
+        <span class="hero-badge">🌊 Hostel &amp; Campus Sustainability Portal</span>
+        <h1>Save Water Across Every Hostel &amp; Block</h1>
+        <p>
+          Learn practical water-saving actions, calculate your daily water footprint,
+          compete in the Hostel Leaderboard, and report leaks via instant QR tags.
+        </p>
+        <div class="form-actions" style="margin-top: 1.2rem;">
+          <a href="learn.html" class="btn btn-hero-light">Explore Tips &amp; Footprint →</a>
+          <a href="leak.html" class="btn btn-hero-glass">Report a Leak / QR Poster</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-glass-metric">
+          <span style="font-size: 1.7rem;" aria-hidden="true">💧</span>
+          <div>
+            <strong id="home-campus-liters">... L/day</strong>
+            <span id="home-monthly-liters">Campus Water Saved</span>
+          </div>
+        </div>
+      </div>
+
+      <svg class="hero-wave-svg" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,40 C260,115 520,5 780,68 C970,112 1100,40 1200,58 L1200,120 L0,120 Z"></path>
+      </svg>
+    </section>
+
+    <div id="home-error-banner" class="alert alert-error hidden" role="alert"></div>
+
+    <section class="stats-row" aria-label="Live portal summary">
+      <div class="stat-card">
+        <div>
+          <div class="stat-label">Practical Tips</div>
+          <div id="home-stat-tips" class="stat-value">...</div>
+        </div>
+        <div class="stat-icon" aria-hidden="true">💡</div>
+      </div>
+      <div class="stat-card accent-teal">
+        <div>
+          <div class="stat-label">Liters Saved / Day</div>
+          <div id="home-stat-liters" class="stat-value teal">...</div>
+        </div>
+        <div class="stat-icon" aria-hidden="true">🌊</div>
+      </div>
+      <div class="stat-card accent-amber">
+        <div>
+          <div class="stat-label">Open Leaks</div>
+          <div id="home-stat-leaks" class="stat-value">...</div>
+        </div>
+        <div class="stat-icon" aria-hidden="true">🔧</div>
+      </div>
+      <div class="stat-card accent-teal">
+        <div>
+          <div class="stat-label">Fixed Leaks</div>
+          <div id="home-stat-fixed" class="stat-value teal">...</div>
+        </div>
+        <div class="stat-icon" aria-hidden="true">✅</div>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="Hostel Water-Saving Leaderboard">
+      <div class="card-header" style="margin-bottom: 0.75rem;">
+        <div>
+          <h2 style="margin: 0;">🏆 Hostel Water-Saving Leaderboard</h2>
+          <p style="margin: 0.15rem 0 0; font-size: 0.86rem; color: var(--text-muted);">
+            Ranked by estimated daily liters saved from student pledges and fixed hostel leaks.
+          </p>
+        </div>
+        <a href="pledges.html" class="btn btn-secondary btn-sm">Boost Your Hostel →</a>
+      </div>
+      <div id="hostel-leaderboard" class="leaderboard-list">
+        <div class="loading-box" style="padding: 1rem;">
+          <div class="spinner" aria-hidden="true"></div>
+          <span>Calculating hostel impact...</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card-grid" aria-label="Portal modules">
+      <article class="card">
+        <div class="card-header">
+          <h2 class="card-title">💡 1. Learn + Footprint Audit</h2>
+          <span class="badge badge-blue">20+ Tips</span>
+        </div>
+        <p class="card-body">
+          Calculate your 30-second daily water footprint, browse hostel tips with L/day impact, and pledge actions.
+        </p>
+        <div class="card-footer">
+          <a href="learn.html" class="btn btn-primary btn-sm">Open Learn Page →</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-header">
+          <h2 class="card-title">🧠 2. Water Awareness Quiz</h2>
+          <span class="badge badge-teal">10 MCQs</span>
+        </div>
+        <p class="card-body">
+          Answer 10 practical campus questions, get instant scoring with explanations, and unlock personalized AI tips.
+        </p>
+        <div class="card-footer">
+          <a href="quiz.html" class="btn btn-primary btn-sm">Take the Quiz →</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-header">
+          <h2 class="card-title">🌱 3. My Pledges &amp; AI Picks</h2>
+          <span class="badge badge-teal">Tracker</span>
+        </div>
+        <p class="card-body">
+          Monitor your completion progress bar, liters saved per day, and get 3 AI-recommended tips from quiz gaps.
+        </p>
+        <div class="card-footer">
+          <a href="pledges.html" class="btn btn-primary btn-sm">View My Pledges →</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-header">
+          <h2 class="card-title">🔧 4. Leak Report + QR Posters</h2>
+          <span class="badge badge-warning">Urgent Priority</span>
+        </div>
+        <p class="card-body">
+          Log leaks with AI triage, confirm active leaks (+1), generate printable QR posters, and update repair status.
+        </p>
+        <div class="card-footer">
+          <a href="leak.html" class="btn btn-primary btn-sm">Report a Leak →</a>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>AquaCampus Water Conservation Awareness Portal · Express In-Memory Backend</span>
+      <a href="login.html" style="color: #bae6fd; font-weight: 600;">Switch Account / Login →</a>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    (function () {
+      const { escapeHtml, initSharedShell, renderHeaderAuth } = window.PortalUI;
+      const API = window.PortalAPI;
+      initSharedShell();
+      API.ensureSessionUser().then(renderHeaderAuth);
+
+      const errBanner = document.getElementById('home-error-banner');
+      const noticesStrip = document.getElementById('campus-notices-strip');
+      const leaderboardEl = document.getElementById('hostel-leaderboard');
+
+      Promise.all([
+        API.apiFetch('/api/tips'),
+        API.apiFetch('/api/leaks'),
+        API.apiFetch('/api/impact'),
+        API.apiFetch('/api/alerts')
+      ])
+        .then(([tipsData, leaksData, impactData, alertsData]) => {
+          document.getElementById('home-stat-tips').textContent = String(tipsData.tips.length);
+          document.getElementById('home-stat-leaks').textContent = String(
+            leaksData.summary.reported + leaksData.summary.in_progress
+          );
+          document.getElementById('home-stat-fixed').textContent = String(leaksData.summary.fixed);
+          document.getElementById('home-stat-liters').textContent = `${impactData.campus.liters_saved_per_day} L`;
+          document.getElementById('home-campus-liters').textContent = `${impactData.campus.liters_saved_per_day} L/day`;
+          document.getElementById('home-monthly-liters').textContent = `~${impactData.campus.monthly_liters_saved.toLocaleString()} L saved / month`;
+
+          const alerts = alertsData.alerts || [];
+          if (alerts.length > 0) {
+            noticesStrip.classList.remove('hidden');
+            noticesStrip.innerHTML = alerts
+              .slice(0, 2)
+              .map(
+                (a) => `
+                <article class="notice-card ${a.type === 'drive' ? 'notice-drive' : 'notice-maintenance'}">
+                  <div>
+                    <div style="font-weight: 700; color: var(--brand-navy);">
+                      ${a.type === 'drive' ? '🌿 Eco-Drive:' : '📢 Maintenance Notice:'} ${escapeHtml(a.title)}
+                    </div>
+                    <div style="font-size: 0.9rem; color: var(--text-secondary); margin-top: 0.15rem;">
+                      ${escapeHtml(a.message)}
+                    </div>
+                  </div>
+                  <span class="badge badge-blue">${escapeHtml(a.created_at)}</span>
+                </article>
+              `
+              )
+              .join('');
+          }
+
+          const board = impactData.leaderboard || [];
+          if (board.length === 0) {
+            leaderboardEl.innerHTML = '<p style="margin:0;">No hostel impact data yet.</p>';
+            return;
+          }
+          leaderboardEl.innerHTML = board
+            .map(
+              (row, i) => `
+              <div class="leaderboard-row">
+                <div style="display: flex; align-items: center; gap: 0.75rem;">
+                  <span class="leaderboard-rank">${i + 1}</span>
+                  <div>
+                    <strong style="color: var(--brand-navy);">${escapeHtml(row.hostel)}</strong>
+                    <div style="font-size: 0.8rem; color: var(--text-muted);">
+                      ${row.members} resident(s) · ${row.completed_pledges}/${row.pledges_count} pledges done · ${row.fixed_leaks} leak(s) fixed
+                    </div>
+                  </div>
+                </div>
+                <span class="badge badge-teal">💧 ${row.liters_saved_per_day} L/day saved</span>
+              </div>
+            `
+            )
+            .join('');
+        })
+        .catch((err) => {
+          errBanner.textContent = err.message;
+          errBanner.classList.remove('hidden');
+        });
+    })();
+  </script>
+</body>
+</html>

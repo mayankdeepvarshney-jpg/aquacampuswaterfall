@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Campus Sign In — AquaCampus Water Conservation Portal</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="login-page-body">
+  <main class="login-shell" aria-label="AquaCampus Sign In">
+    <section class="login-showcase">
+      <div>
+        <a href="index.html" class="brand" style="margin-bottom: 1.2rem;">
+          <span class="brand-icon" aria-hidden="true">💧</span>
+          <span>
+            AquaCampus
+            <span class="brand-sub">Water Conservation Awareness Portal</span>
+          </span>
+        </a>
+
+        <span class="hero-badge">🌊 Hostel &amp; Sustainability Initiative</span>
+        <h1>Every Drop in Our Hostels Counts.</h1>
+        <p>
+          Sign in with your name and role (Student or Sustainability Volunteer) to take pledges,
+          complete the conservation quiz, and report or triage campus leaks.
+        </p>
+
+        <ul class="login-highlights">
+          <li>💡 20+ Actionable Campus Conservation Tips</li>
+          <li>🧠 Interactive 10-Question Water Awareness Quiz</li>
+          <li>🌱 AI-Guided Personalized Pledge Recommendations</li>
+          <li>🔧 AI Leak Triage &amp; Volunteer Repair Tracking</li>
+        </ul>
+      </div>
+
+      <div style="font-size: 0.82rem; color: #bae6fd;">
+        Demo Volunteer Password: <strong>volunteer123</strong> (configurable via <code>VOLUNTEER_PASSWORD</code> env)
+      </div>
+
+      <svg class="hero-wave-svg" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,40 C260,110 480,0 740,60 C950,105 1090,35 1200,55 L1200,120 L0,120 Z" fill="rgba(255,255,255,0.14)"></path>
+      </svg>
+    </section>
+
+    <section class="login-form-side">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem;">
+        <div>
+          <h2>Sign In to AquaCampus</h2>
+          <p class="login-sub">Pick a sample profile or enter your name and role below.</p>
+        </div>
+        <button id="theme-toggle-btn" type="button" class="btn btn-outline btn-sm" aria-label="Toggle dark mode">🌙 Dark</button>
+      </div>
+
+      <div>
+        <div style="font-size: 0.8rem; font-weight: 700; color: var(--brand-navy); margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 0.04em;">
+          Quick Sample Profiles
+        </div>
+        <div id="demo-profiles-loading" class="loading-box" style="padding: 1rem;">
+          <div class="spinner" aria-hidden="true"></div>
+          <span>Loading campus profiles...</span>
+        </div>
+        <div id="demo-profiles-grid" class="demo-profiles-grid hidden"></div>
+      </div>
+
+      <div style="display: flex; align-items: center; gap: 0.75rem; margin: 0.25rem 0;">
+        <hr style="flex: 1; border: none; border-top: 1px solid var(--border-aqua);" />
+        <span style="font-size: 0.76rem; color: var(--text-muted); font-weight: 700;">SIMPLE NAME + ROLE LOGIN</span>
+        <hr style="flex: 1; border: none; border-top: 1px solid var(--border-aqua);" />
+      </div>
+
+      <div id="login-error-banner" class="alert alert-error hidden" role="alert"></div>
+
+      <form id="custom-login-form" novalidate>
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="login-name">Your Name *</label>
+            <input id="login-name" class="input" type="text" placeholder="e.g., Ananya Verma" required />
+            <span id="login-name-error" class="field-error"></span>
+          </div>
+
+          <div class="form-field">
+            <label for="login-role">Campus Role *</label>
+            <select id="login-role" class="select">
+              <option value="student">Hostel Student</option>
+              <option value="volunteer">Sustainability Volunteer</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="login-hostel">Hostel / Block *</label>
+            <select id="login-hostel" class="select">
+              <option value="Hostel A">Hostel A</option>
+              <option value="Hostel B">Hostel B</option>
+              <option value="Hostel C">Hostel C</option>
+              <option value="Day Scholar">Day Scholar</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="volunteer-password-field" class="form-field hidden">
+          <label for="login-volunteer-password">Volunteer Password *</label>
+          <input
+            id="login-volunteer-password"
+            class="input"
+            type="password"
+            placeholder="Enter volunteer password (default: volunteer123)"
+          />
+          <span id="login-password-error" class="field-error"></span>
+        </div>
+
+        <div class="form-actions" style="justify-content: space-between; margin-top: 0.4rem;">
+          <a href="learn.html" class="btn btn-outline">Browse Tips as Guest</a>
+          <button id="login-submit-btn" type="submit" class="btn btn-primary">Sign In →</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

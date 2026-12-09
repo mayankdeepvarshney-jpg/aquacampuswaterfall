@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Learn — AquaCampus Water Conservation Portal</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-icon" aria-hidden="true">💧</span>
+        <span>
+          AquaCampus
+          <span class="brand-sub">Water Conservation Portal</span>
+        </span>
+      </a>
+
+      <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-panel">
+        ☰ Menu
+      </button>
+
+      <div id="nav-panel" class="nav-panel">
+        <nav aria-label="Primary Navigation">
+          <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="learn.html" class="active">Learn</a></li>
+            <li><a href="quiz.html">Quiz</a></li>
+            <li><a href="pledges.html">My Pledges</a></li>
+            <li><a href="leak.html">Report a Leak</a></li>
+          </ul>
+        </nav>
+        <div class="header-controls">
+          <button id="theme-toggle-btn" type="button" class="header-auth-btn" aria-label="Toggle dark mode">🌙 Dark</button>
+          <div id="header-auth-slot" class="user-pill-wrap"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-wave">
+      <div class="hero-wave-content">
+        <span class="hero-badge">🌊 Hostel &amp; Campus Sustainability Drive</span>
+        <h1>Learn Practical Water-Saving Actions</h1>
+        <p>
+          Explore 20+ hostel-tested water conservation tips with estimated daily liters saved,
+          or run the 30-second Daily Water Footprint Calculator below.
+        </p>
+        <div class="form-actions" style="margin-top: 1.1rem;">
+          <button id="toggle-footprint-btn" class="btn btn-hero-light" type="button">🚿 Daily Footprint Audit</button>
+          <button id="toggle-tip-form-btn" class="btn btn-hero-glass" type="button">+ Suggest a Tip</button>
+          <a href="pledges.html" class="btn btn-hero-glass">My Pledges</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-glass-metric">
+          <span style="font-size: 1.7rem;" aria-hidden="true">💡</span>
+          <div>
+            <strong id="hero-tips-count">20 Tips</strong>
+            <span>Ready to Pledge</span>
+          </div>
+        </div>
+      </div>
+
+      <svg class="hero-wave-svg" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,40 C260,115 520,5 780,68 C970,112 1100,40 1200,58 L1200,120 L0,120 Z"></path>
+      </svg>
+    </section>
+
+    <section class="stats-row" aria-label="Campus Water Portal Summary">
+      <div class="stat-card">
+        <div>
+          <div class="stat-label">Conservation Tips</div>
+          <div id="stat-total-tips" class="stat-value">0</div>
+        </div>
+        <div class="stat-icon" aria-hidden="true">💡</div>
+      </div>
+      <div class="stat-card accent-teal">
+        <div>
+          <div class="stat-label">Your Pledges</div>
+          <div id="stat-user-pledges" class="stat-value teal">0</div>
+        </div>
+        <div class="stat-icon" aria-hidden="true">🌱</div>
+      </div>
+      <div class="stat-card accent-amber">
+        <div>
+          <div class="stat-label">Open Campus Leaks</div>
+          <div id="stat-open-leaks" class="stat-value">0</div>
+        </div>
+        <div class="stat-icon" aria-hidden="true">🔧</div>
+      </div>
+    </section>
+
+    <section id="footprint-panel" class="panel" aria-label="30-Second Daily Water Footprint Calculator">
+      <div class="card-header" style="margin-bottom: 0.75rem; flex-wrap: wrap;">
+        <div>
+          <h2 style="margin: 0;">🚿 30-Second Daily Water Footprint Calculator</h2>
+          <p style="margin: 0.15rem 0 0; font-size: 0.88rem; color: var(--text-muted);">
+            See how your hostel routine compares against the sustainable campus target of <strong>100 L/day</strong>.
+          </p>
+        </div>
+        <span id="fp-status-badge" class="badge badge-teal">Calculating...</span>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-field">
+          <label for="fp-bath">Bathing Habit</label>
+          <select id="fp-bath" class="select">
+            <option value="15">15L Bucket Bath (15 L/day)</option>
+            <option value="40">4-Min Quick Shower (40 L/day)</option>
+            <option value="90" selected>10-Min Shower (90 L/day)</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="fp-tap">Brushing &amp; Facewash Tap</label>
+          <select id="fp-tap" class="select">
+            <option value="3">Closed While Brushing (3 L/day)</option>
+            <option value="16" selected>Tap Left Running (16 L/day)</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="fp-laundry">Hostel Laundry</label>
+          <select id="fp-laundry" class="select">
+            <option value="18">Full Shared Loads (18 L/day eq.)</option>
+            <option value="42" selected>Frequent Half Loads (42 L/day eq.)</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="fp-bottle">Drinking &amp; RO Water</label>
+          <select id="fp-bottle" class="select">
+            <option value="4">Exact Refill &amp; Plant Reuse (4 L/day)</option>
+            <option value="14">Half Glasses Poured Away (14 L/day)</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.5rem;">
+        <div>
+          Estimated Usage: <strong id="fp-total-liters" style="font-size: 1.25rem; color: var(--brand-navy);">0 L/day</strong>
+        </div>
+        <div id="fp-gap-text" style="font-size: 0.88rem; color: var(--text-secondary);"></div>
+      </div>
+
+      <div class="footprint-meter" aria-label="Water usage breakdown bar">
+        <div id="fp-seg-bath" class="footprint-seg" style="background: #0284c7;" title="Bathing"></div>
+        <div id="fp-seg-tap" class="footprint-seg" style="background: #06b6d4;" title="Tap"></div>
+        <div id="fp-seg-laundry" class="footprint-seg" style="background: #0d9488;" title="Laundry"></div>
+        <div id="fp-seg-bottle" class="footprint-seg" style="background: #38bdf8;" title="Drinking"></div>
+      </div>
+
+      <div id="fp-recommendation" class="alert alert-info" style="margin-bottom: 0; align-items: center; flex-wrap: wrap;">
+        <span id="fp-rec-text"></span>
+        <button id="fp-pledge-top-btn" type="button" class="btn btn-primary btn-sm">Pledge Top Saver</button>
+      </div>
+    </section>
+
+    <section id="add-tip-panel" class="panel hidden" aria-label="Suggest a new water conservation tip">
+      <h2>Suggest a Campus Water Tip</h2>
+      <div id="tip-form-error" class="alert alert-error hidden" role="alert"></div>
+      <form id="add-tip-form" novalidate>
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="tip-title">Tip Title *</label>
+            <input id="tip-title" class="input" type="text" placeholder="e.g., Turn Off Cooler Drain Valve" required />
+            <span id="tip-title-error" class="field-error"></span>
+          </div>
+          <div class="form-field">
+            <label for="tip-source">Source / Reference *</label>
+            <input id="tip-source" class="input" type="text" placeholder="e.g., Hostel B Eco-Volunteer" required />
+            <span id="tip-source-error" class="field-error"></span>
+          </div>
+          <div class="form-field">
+            <label for="tip-liters">Est. Liters Saved / Day</label>
+            <input id="tip-liters" class="input" type="number" min="1" max="500" value="20" />
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="tip-action">Actionable Step *</label>
+          <textarea id="tip-action" class="textarea" placeholder="Describe what students or volunteers can do and how much water it saves..." required></textarea>
+          <span id="tip-action-error" class="field-error"></span>
+        </div>
+        <div class="form-actions">
+          <button id="save-tip-btn" type="submit" class="btn btn-primary">Add Tip to Portal</button>
+          <button id="cancel-tip-form-btn" type="button" class="btn btn-outline">Cancel</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="toolbar" aria-label="Search and filter tips">
+      <div class="toolbar-grow">
+        <input id="tips-search" class="input" type="search" placeholder="Search tips by keyword, hostel action, or source..." aria-label="Search tips" />
+      </div>
+      <div>
+        <select id="tips-source-filter" class="select" aria-label="Filter tips by source">
+          <option value="all">All Sources</option>
+        </select>
+      </div>
+      <button id="clear-tips-filters-btn" class="btn btn-outline" type="button">Clear</button>
+    </section>
+
+    <div id="learn-error-banner" class="alert alert-error hidden" role="alert"></div>
+
+    <div id="tips-loading" class="loading-box" aria-live="polite">
+      <div class="spinner" aria-hidden="true"></div>
+      <span>Loading conservation tips from backend...</span>
+    </div>
+
+    <section id="tips-grid" class="card-grid hidden" aria-live="polite"></section>
+
+    <section id="tips-empty-state" class="empty-state hidden" aria-live="polite">
+      <div class="empty-state-icon" aria-hidden="true">🌊</div>
+      <h3>No matching tips found</h3>
+      <p>Try clearing your search keyword or switching the source filter to see all conservation tips.</p>
+      <button id="empty-reset-filters-btn" class="btn btn-primary" type="button">Reset Search &amp; Filters</button>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>AquaCampus Water Conservation Awareness Portal · Express Backend Connected</span>
+      <a href="login.html" style="color: #bae6fd; font-weight: 600;">Switch Account →</a>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/learn.js"></script>
+</body>
+</html>
